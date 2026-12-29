@@ -17,13 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v2.3.2
 
-      - name: "Install Docker Compose"
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y docker-compose
+      - name: "Check Docker Compose"
+        run: docker compose version
 
       - name: "Starting up Pulsar 🐳"
-        run: docker-compose up -d
+        run: docker compose up -d
 
       - name: "Cache for sbt & coursier ♨️"
         uses: coursier/cache-action@v6
@@ -37,4 +35,4 @@ jobs:
         run: nix-shell --argstr java "${{ matrix.java }}" --run "SBT_OPTS='--add-opens java.base/java.lang=ALL-UNNAMED' sbt + 'test'"
 
       - name: "Shutting down Pulsar 🐳"
-        run: docker-compose down
+        run: docker compose down
